@@ -1,0 +1,709 @@
+<title>Відлік до Іспанії</title>
+<style>
+  :root {
+    --paper: #f3ead9;
+    --paper-2: #ece0c8;
+    --ink: #26343a;
+    --ink-muted: #5c6d6a;
+    --azulejo: #1f6f8b;
+    --azulejo-soft: #d7e9ee;
+    --sol: #d99a2b;
+    --terracota: #c1592f;
+    --carmin: #9c2b3a;
+    --olive: #62723f;
+    --line: rgba(38,52,58,0.16);
+    --shadow: rgba(38,52,58,0.20);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #131d24;
+      --paper-2: #1c2830;
+      --ink: #f1e7d2;
+      --ink-muted: #b7c4bf;
+      --azulejo: #5cbadd;
+      --azulejo-soft: #223b45;
+      --sol: #eab655;
+      --terracota: #e0855a;
+      --carmin: #e0687c;
+      --olive: #a1b481;
+      --line: rgba(241,231,210,0.16);
+      --shadow: rgba(0,0,0,0.45);
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #131d24;
+    --paper-2: #1c2830;
+    --ink: #f1e7d2;
+    --ink-muted: #b7c4bf;
+    --azulejo: #5cbadd;
+    --azulejo-soft: #223b45;
+    --sol: #eab655;
+    --terracota: #e0855a;
+    --carmin: #e0687c;
+    --olive: #a1b481;
+    --line: rgba(241,231,210,0.16);
+    --shadow: rgba(0,0,0,0.45);
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Avenir Next", "Century Gothic", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 28px 20px 64px;
+  }
+
+  a { color: var(--azulejo); }
+  :focus-visible { outline: 2px solid var(--azulejo); outline-offset: 3px; border-radius: 4px; }
+
+  .eyebrow {
+    font-family: "Avenir Next", "Segoe UI", sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--azulejo);
+    margin: 0 0 10px;
+  }
+
+  h1, h2, h3 {
+    font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    text-wrap: balance;
+    margin: 0;
+    color: var(--ink);
+  }
+
+  /* ---------- HERO / POSTCARD ---------- */
+
+  .postcard-frame {
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    box-shadow: 0 18px 40px -18px var(--shadow);
+  }
+
+  .hero-art {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .hero-content {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    padding: 28px 26px 30px;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(2.4rem, 8vw, 4.2rem);
+    line-height: 1.02;
+    margin-bottom: 10px;
+  }
+
+  .hero-sub {
+    max-width: 34ch;
+    margin: 0 0 22px;
+    color: var(--ink-muted);
+    font-size: 1.02rem;
+  }
+
+  .stamp {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    width: 70px;
+    height: 88px;
+    background: var(--paper);
+    border: 2px dashed var(--ink);
+    border-radius: 3px;
+    transform: rotate(-6deg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    color: var(--ink);
+    box-shadow: 0 6px 16px -8px rgba(0,0,0,0.4);
+  }
+  .stamp svg { width: 28px; height: 28px; }
+  .stamp span {
+    font-size: 0.56rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    font-family: "Avenir Next", sans-serif;
+  }
+
+  .countdown {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 12px 8px;
+    min-width: 64px;
+  }
+
+  .num {
+    font-family: ui-monospace, "SF Mono", "Cascadia Mono", "Courier New", monospace;
+    font-size: clamp(1.5rem, 5vw, 2.1rem);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+
+  .unit .label {
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+    margin-top: 2px;
+  }
+
+  .sep {
+    font-family: ui-monospace, monospace;
+    font-size: clamp(1.4rem, 4vw, 1.9rem);
+    color: var(--terracota);
+    align-self: center;
+    transform: translateY(-6px);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .sep { animation: blink 1.6s step-start infinite; }
+  }
+  @keyframes blink { 50% { opacity: 0.25; } }
+
+  .countdown-caption {
+    margin: 16px 0 0;
+    font-size: 0.92rem;
+    color: var(--ink-muted);
+  }
+
+  /* ---------- ROUTE TIMELINE ---------- */
+
+  .route {
+    margin-top: 46px;
+  }
+  .route h2 {
+    font-size: clamp(1.4rem, 4vw, 1.8rem);
+    margin-bottom: 18px;
+  }
+
+  .route-list {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 4px;
+    position: relative;
+  }
+  .route-list::before {
+    content: "";
+    position: absolute;
+    left: 23px;
+    top: 10px;
+    bottom: 10px;
+    width: 2px;
+    background: repeating-linear-gradient(
+      to bottom, var(--azulejo) 0 6px, transparent 6px 12px
+    );
+  }
+  .route-item {
+    display: grid;
+    grid-template-columns: 46px 1fr;
+    column-gap: 16px;
+    align-items: start;
+    padding-bottom: 26px;
+    position: relative;
+  }
+  .route-item:last-child { padding-bottom: 0; }
+  .route-icon-wrap {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+    box-shadow: 0 6px 14px -8px var(--shadow);
+  }
+  .route-icon {
+    width: 22px;
+    height: 22px;
+    stroke: var(--azulejo);
+    fill: none;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .route-date {
+    font-family: ui-monospace, "SF Mono", "Cascadia Mono", monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--terracota);
+    letter-spacing: 0.02em;
+    display: block;
+    margin-bottom: 3px;
+  }
+  .route-text {
+    margin: 0;
+    font-size: 0.98rem;
+  }
+  .route-text b { color: var(--ink); }
+
+  /* ---------- AWNING DIVIDER ---------- */
+
+  .awning {
+    height: 30px;
+    margin: 44px 0;
+    border-radius: 6px;
+    background-image: repeating-linear-gradient(
+      55deg,
+      var(--azulejo) 0px, var(--azulejo) 22px,
+      var(--sol) 22px, var(--sol) 44px
+    );
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+
+  /* ---------- FACTS ---------- */
+
+  .facts h2 {
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    margin-bottom: 6px;
+  }
+  .facts .eyebrow { margin-bottom: 8px; }
+  .facts-lede {
+    color: var(--ink-muted);
+    max-width: 56ch;
+    margin: 10px 0 26px;
+  }
+
+  .fact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+  }
+
+  .fact-card {
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px 18px;
+    position: relative;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .fact-card:nth-child(odd) { transform: rotate(-0.6deg); }
+  .fact-card:nth-child(even) { transform: rotate(0.6deg); }
+  .fact-card:hover {
+    transform: translateY(-3px) rotate(0deg);
+    box-shadow: 0 14px 26px -16px var(--shadow);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fact-card { transition: none; }
+    .fact-card:nth-child(odd), .fact-card:nth-child(even) { transform: none; }
+  }
+
+  .fact-card::before {
+    content: "";
+    position: absolute;
+    top: -8px;
+    left: 22px;
+    width: 40px;
+    height: 16px;
+    background: color-mix(in srgb, var(--sol) 55%, transparent);
+    border-radius: 2px;
+  }
+
+  .fact-icon {
+    width: 30px;
+    height: 30px;
+    stroke: var(--terracota);
+    fill: none;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    margin-bottom: 10px;
+  }
+
+  .fact-card h3 {
+    font-size: 1.02rem;
+    margin-bottom: 6px;
+  }
+
+  .fact-card p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--ink-muted);
+  }
+
+  .local .fact-icon { stroke: var(--olive); }
+
+  /* ---------- ARCHES ---------- */
+
+  .arches {
+    display: flex;
+    justify-content: center;
+    margin: 46px 0 8px;
+  }
+  .arch {
+    width: 44px;
+    height: 68px;
+    background: var(--azulejo-soft);
+    border: 1px solid var(--line);
+    border-top-left-radius: 50%;
+    border-top-right-radius: 50%;
+    margin: 0 -1px;
+  }
+
+  /* ---------- CLOSING ---------- */
+
+  .closing {
+    text-align: center;
+    margin-top: 26px;
+    padding: 0 10px;
+  }
+  .closing-line {
+    font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    font-style: italic;
+    font-size: 1.3rem;
+    color: var(--carmin);
+    margin: 0 0 8px;
+  }
+  .closing-sub {
+    color: var(--ink-muted);
+    margin: 0;
+    font-size: 0.95rem;
+  }
+
+  @media (max-width: 480px) {
+    .hero-content { padding: 22px 18px 24px; }
+    .stamp { width: 58px; height: 74px; top: 12px; right: 12px; }
+    .unit { min-width: 54px; padding: 8px 8px 6px; }
+  }
+</style>
+
+<div class="page">
+
+  <header class="hero">
+    <div class="postcard-frame">
+      <svg class="hero-art" viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ілюстрація іспанського побережжя на заході сонця">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#24425c"/>
+            <stop offset="35%" stop-color="#7c5378"/>
+            <stop offset="68%" stop-color="#da7c40"/>
+            <stop offset="100%" stop-color="#f4c04f"/>
+          </linearGradient>
+          <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fff2c4" stop-opacity="0.95"/>
+            <stop offset="55%" stop-color="#f7c94e" stop-opacity="0.5"/>
+            <stop offset="100%" stop-color="#f7c94e" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#b9663f"/>
+            <stop offset="100%" stop-color="#1c3346"/>
+          </linearGradient>
+          <linearGradient id="fadePaper" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" style="stop-color:var(--paper)" stop-opacity="0"/>
+            <stop offset="55%" style="stop-color:var(--paper)" stop-opacity="0.55"/>
+            <stop offset="100%" style="stop-color:var(--paper)" stop-opacity="1"/>
+          </linearGradient>
+        </defs>
+
+        <rect x="0" y="0" width="600" height="340" fill="url(#sky)"/>
+        <circle cx="462" cy="176" r="70" fill="url(#sunGlow)"/>
+        <circle cx="462" cy="176" r="34" fill="#fbdf8e"/>
+
+        <!-- birds -->
+        <g stroke="#2c2230" stroke-width="1.6" stroke-linecap="round" opacity="0.55" fill="none">
+          <path d="M110 70 l8 -7 8 7 8 -7 8 7"/>
+          <path d="M180 96 l7 -6 7 6 7 -6 7 6"/>
+          <path d="M260 60 l7 -6 7 6 7 -6 7 6"/>
+        </g>
+
+        <!-- distant ridge -->
+        <polygon points="0,210 60,188 130,206 210,180 300,204 380,186 470,208 540,190 600,206 600,340 0,340" fill="#1d3345" opacity="0.55"/>
+
+        <!-- hill town -->
+        <g>
+          <polygon points="0,236 70,196 150,214 230,192 300,218 300,340 0,340" fill="#152736"/>
+          <!-- whitewashed houses -->
+          <g fill="#f0e6cf">
+            <rect x="26" y="176" width="30" height="34" rx="2"/>
+            <rect x="60" y="188" width="26" height="26" rx="2"/>
+            <rect x="94" y="168" width="32" height="40" rx="2"/>
+            <rect x="132" y="182" width="24" height="30" rx="2"/>
+            <rect x="162" y="164" width="30" height="40" rx="2"/>
+          </g>
+          <!-- terracotta roofs -->
+          <g fill="#b6532b">
+            <polygon points="24,176 41,160 58,176"/>
+            <polygon points="58,188 73,175 88,188"/>
+            <polygon points="92,168 110,150 128,168"/>
+            <polygon points="130,182 144,170 158,182"/>
+            <polygon points="160,164 177,148 194,164"/>
+          </g>
+          <!-- little arch windows -->
+          <g fill="#3a4f57" opacity="0.8">
+            <rect x="36" y="192" width="7" height="10" rx="3.5"/>
+            <rect x="105" y="184" width="7" height="10" rx="3.5"/>
+            <rect x="172" y="182" width="7" height="10" rx="3.5"/>
+          </g>
+        </g>
+
+        <!-- sea -->
+        <rect x="0" y="236" width="600" height="104" fill="url(#sea)"/>
+        <g stroke="#fbe6b8" stroke-opacity="0.3" stroke-width="1.4" fill="none">
+          <path d="M0 258 q40 6 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0"/>
+          <path d="M0 284 q40 -6 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0"/>
+        </g>
+
+        <!-- sailboat -->
+        <g transform="translate(392,222)">
+          <line x1="0" y1="-26" x2="0" y2="4" stroke="#1c2230" stroke-width="1.6"/>
+          <polygon points="0,-24 0,2 -18,2" fill="#241d29" opacity="0.85"/>
+          <polygon points="-2,4 20,4 12,10 -10,10" fill="#1c2230"/>
+        </g>
+
+        <!-- bottom blend into page paper -->
+        <rect x="0" y="230" width="600" height="110" fill="url(#fadePaper)"/>
+      </svg>
+
+      <div class="stamp" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 16 L22 8 L14 12 L16 20 L13 18 L10 21 L9 15 Z"/>
+        </svg>
+        <span>ESPAÑA</span>
+      </div>
+
+      <div class="hero-content">
+        <p class="eyebrow">Посадковий талон · відліт 1 вересня</p>
+        <h1>Ще трохи —<br>і валіза в літаку</h1>
+        <p class="hero-sub">День, коли ви з дитиною вилітаєте в Іспанію. Рахую разом з тобою кожну годину.</p>
+
+        <div class="countdown" id="countdown" aria-live="polite">
+          <div class="unit"><span class="num" id="d">00</span><span class="label">днів</span></div>
+          <div class="sep">:</div>
+          <div class="unit"><span class="num" id="h">00</span><span class="label">годин</span></div>
+          <div class="sep">:</div>
+          <div class="unit"><span class="num" id="m">00</span><span class="label">хвилин</span></div>
+          <div class="sep">:</div>
+          <div class="unit"><span class="num" id="s">00</span><span class="label">секунд</span></div>
+        </div>
+        <p class="countdown-caption" id="caption"></p>
+      </div>
+    </div>
+  </header>
+
+  <section class="route">
+    <p class="eyebrow">Маршрут</p>
+    <h2>Три дні в дорозі — і ви на місці</h2>
+    <ol class="route-list">
+      <li class="route-item">
+        <span class="route-icon-wrap">
+          <svg class="route-icon" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="9" rx="2"/><path d="M4 13h16"/><circle cx="8" cy="18" r="1.4"/><circle cx="16" cy="18" r="1.4"/><path d="M9 9V5a3 3 0 0 1 6 0v4"/></svg>
+        </span>
+        <div>
+          <span class="route-date">30 серпня</span>
+          <p class="route-text">Виїзд з України потягом.</p>
+        </div>
+      </li>
+      <li class="route-item">
+        <span class="route-icon-wrap">
+          <svg class="route-icon" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="9" rx="2"/><path d="M4 13h16"/><circle cx="8" cy="18" r="1.4"/><circle cx="16" cy="18" r="1.4"/><path d="M9 9V5a3 3 0 0 1 6 0v4"/></svg>
+        </span>
+        <div>
+          <span class="route-date">31 серпня</span>
+          <p class="route-text">Прибуття в Хелм, 4 години очікування, пересадка на потяг до Варшави. Ніч — у Варшаві.</p>
+        </div>
+      </li>
+      <li class="route-item">
+        <span class="route-icon-wrap">
+          <svg class="route-icon" viewBox="0 0 24 24"><path d="M2 16 L22 8 L14 12 L16 20 L13 18 L10 21 L9 15 Z"/></svg>
+        </span>
+        <div>
+          <span class="route-date">1 вересня</span>
+          <p class="route-text">Виліт із Варшави в Іспанію.</p>
+        </div>
+      </li>
+      <li class="route-item">
+        <span class="route-icon-wrap">
+          <svg class="route-icon" viewBox="0 0 24 24"><path d="M4 20V10l8-6 8 6v10"/><path d="M4 20h16"/><path d="M9 20v-6h6v6"/></svg>
+        </span>
+        <div>
+          <span class="route-date">1 вересня, увечері</span>
+          <p class="route-text">Заселення у <b>Guardamar del Segura</b> — і нарешті можна видихнути.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <div class="awning" role="presentation"></div>
+
+  <section class="facts">
+    <p class="eyebrow">Поки чекаємо</p>
+    <h2>Трохи Іспанії у валізу</h2>
+    <p class="facts-lede">Не про сієсту й томатний бій — ти й так знаєш Іспанію. Кілька фактів, які рідше трапляються в путівниках.</p>
+
+    <div class="fact-grid">
+      <article class="fact-card">
+        <svg class="fact-icon" viewBox="0 0 24 24"><path d="M4 20V10l8-6 8 6v10"/><path d="M4 20h16"/><path d="M9 20v-6h6v6"/><path d="M12 10.5c-1.5 1-1.5 2 0 3"/></svg>
+        <h3>Напис, що повторюється тисячі разів</h3>
+        <p>На стінах Альгамбри в Ґранаді вирізьблено арабську фразу "Немає переможця, крім Бога" — гасло династії Насридів, повторене буквально всюди, від арок до фонтанів.</p>
+      </article>
+
+      <article class="fact-card">
+        <svg class="fact-icon" viewBox="0 0 24 24"><path d="M12 3v3"/><path d="M9 8h6l1.5 4H7.5Z"/><path d="M6 12h12v2a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3Z"/><path d="M9 20h6"/></svg>
+        <h3>Мільйонне місто, коли Європа спала</h3>
+        <p>У X столітті Кордова була найбільшим містом Європи — з вуличним освітленням, лазнями й бібліотеками, коли решта континенту переживала темні середньовічні часи.</p>
+      </article>
+
+      <article class="fact-card">
+        <svg class="fact-icon" viewBox="0 0 24 24"><path d="M4 18c3-8 6-8 6-14"/><path d="M20 18c-3-8-6-8-6-14"/><path d="M4 18h16"/></svg>
+        <h3>Майже 4000 слів з арабським корінням</h3>
+        <p>"Alcalde", "almohada", "aceite" — сотні звичних іспанських слів прийшли з арабської за майже 800 років мавританського панування.</p>
+      </article>
+
+      <article class="fact-card">
+        <svg class="fact-icon" viewBox="0 0 24 24"><path d="M4 20c4-2 6-6 6-10a4 4 0 0 1 8 0c0 2-1 3-2 3"/><circle cx="17" cy="6" r="2"/></svg>
+        <h3>Найтемніші картини — на власних стінах</h3>
+        <p>Ґойя намалював свої моторошні "Чорні картини" прямо на стінах будинку, де жив глухим і самотнім — вважають, ще й отруєним свинцем із власних фарб.</p>
+      </article>
+
+      <article class="fact-card">
+        <svg class="fact-icon" viewBox="0 0 24 24"><path d="M4 8c4 6 12 6 16 0"/><circle cx="6" cy="17" r="1.4"/><circle cx="12" cy="19" r="1.4"/><circle cx="18" cy="17" r="1.4"/></svg>
+        <h3>Собор, побудований мотузками</h3>
+        <p>Ґауді не малював фасад Саграда Фамілії — він підвішував мотузки з мішечками піску і перевертав модель вгору дриґом, щоб гравітація сама підказала форму арок.</p>
+      </article>
+
+      <article class="fact-card">
+        <svg class="fact-icon" viewBox="0 0 24 24"><path d="M7 3v6a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3"/><path d="M8 11v10"/><path d="M17 3c-2 2-2 4-2 6s2 2 2 4v8"/></svg>
+        <h3>Закуска, придумана королем</h3>
+        <p>За легендою, тапас з'явились через указ короля Альфонсо X: тавернам наказали подавати з кожним напоєм маленьку страву, щоб гості менше п'яніли.</p>
+      </article>
+
+      <article class="fact-card">
+        <svg class="fact-icon" viewBox="0 0 24 24"><ellipse cx="12" cy="14" rx="8" ry="4"/><path d="M4 14v-1a8 4 0 0 1 16 0v1"/><path d="M2 14h1M21 14h1"/></svg>
+        <h3>Паелья з морепродуктами — не паелья</h3>
+        <p>Для валенсійців, звідки паелья родом, класика — це курка, кролик і фасоля. Морепродукти туди туристична версія додала значно пізніше.</p>
+      </article>
+
+      <article class="fact-card">
+        <svg class="fact-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>
+        <h3>Годинники "не свого" часового поясу</h3>
+        <p>Географічно Іспанія мала б жити в тому ж часі, що Британія й Португалія. Але за Франко стрілки перевели на німецький час — і відтоді так і не повернули назад.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="facts local" style="margin-top: 40px;">
+    <p class="eyebrow">Куди саме ви летите</p>
+    <h2>Guardamar del Segura</h2>
+    <p class="facts-lede">Невелике містечко на Коста-Бланка, там, де річка Сегура впадає в Середземне море.</p>
+
+    <div class="fact-grid">
+      <article class="fact-card">
+        <svg class="fact-icon" viewBox="0 0 24 24"><path d="M12 3l3 6h-2l3 6h-2l3 5H9l3-5H10l3-6H11Z"/><path d="M12 20v1"/></svg>
+        <h3>Ліс, посаджений проти піску</h3>
+        <p>Понад сто років тому містечко буквально засипало рухомими дюнами. Щоб зупинити пісок, тут висадили величезний сосновий ліс — сьогодні це затінений парк прямо біля пляжу.</p>
+      </article>
+
+      <article class="fact-card">
+        <svg class="fact-icon" viewBox="0 0 24 24"><path d="M3 12c3 0 3-3 6-3s3 3 6 3 3-3 6-3"/><path d="M3 17c3 0 3-3 6-3s3 3 6 3 3-3 6-3"/></svg>
+        <h3>Річка, що дала місту ім'я</h3>
+        <p>Segura — річка, яка тут впадає в море, розділяючи узбережжя й даючи назву всьому Guardamar del Segura.</p>
+      </article>
+
+      <article class="fact-card">
+        <svg class="fact-icon" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="9" ry="6"/><path d="M12 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/></svg>
+        <h3>Рожеві озера за 20 хвилин їзди</h3>
+        <p>Неподалік — солоні лагуни, що іноді набувають яскраво-рожевого кольору через мікроорганізми у воді. Одне з найфотогенічніших місць Коста-Бланки.</p>
+      </article>
+
+      <article class="fact-card">
+        <svg class="fact-icon" viewBox="0 0 24 24"><path d="M5 20V9l7-5 7 5v11"/><path d="M9 20v-6h6v6"/><path d="M9 9h.01M15 9h.01"/></svg>
+        <h3>Пагорб з мавританською фортецею</h3>
+        <p>На пагорбі над містом збереглися руїни середньовічної ісламської фортеці й молитовного комплексу — одного з найкраще збережених у своєму роді в Іспанії.</p>
+      </article>
+    </div>
+  </section>
+
+  <div class="arches" role="presentation">
+    <span class="arch"></span><span class="arch"></span><span class="arch"></span><span class="arch"></span><span class="arch"></span><span class="arch"></span><span class="arch"></span>
+  </div>
+
+  <footer class="closing">
+    <p class="closing-line">Buen viaje, mi amor.</p>
+    <p class="closing-sub">Хай кожна хвилина відпустки буде теплою, як іспанське сонце.</p>
+  </footer>
+
+</div>
+
+<script>
+  (function () {
+    var target = new Date(2026, 8, 1, 0, 0, 0); // 1 вересня 2026, локальний час
+    var elD = document.getElementById('d');
+    var elH = document.getElementById('h');
+    var elM = document.getElementById('m');
+    var elS = document.getElementById('s');
+    var caption = document.getElementById('caption');
+    var heroSub = document.querySelector('.hero-sub');
+
+    function pad(n) { return String(n).padStart(2, '0'); }
+
+    function render() {
+      var now = new Date();
+      var diff = target - now;
+
+      if (diff <= 0) {
+        elD.textContent = '00';
+        elH.textContent = '00';
+        elM.textContent = '00';
+        elS.textContent = '00';
+        caption.textContent = 'Ти вже в Іспанії. Хай там буде сонячно.';
+        heroSub.textContent = 'Валіза розпакована, дитина зайнята піском, а ти — сонцем.';
+        return;
+      }
+
+      var totalSeconds = Math.floor(diff / 1000);
+      var days = Math.floor(totalSeconds / 86400);
+      var hours = Math.floor((totalSeconds % 86400) / 3600);
+      var minutes = Math.floor((totalSeconds % 3600) / 60);
+      var seconds = totalSeconds % 60;
+
+      elD.textContent = pad(days);
+      elH.textContent = pad(hours);
+      elM.textContent = pad(minutes);
+      elS.textContent = pad(seconds);
+
+      var weeks = Math.floor(days / 7);
+      var restDays = days % 7;
+      var weekPart = weeks > 0 ? weeks + (weeks === 1 ? ' тиждень' : ' тижні') : '';
+      var dayPart = restDays > 0 || weeks === 0 ? restDays + ' дн.' : '';
+      var pretty = [weekPart, dayPart].filter(Boolean).join(' і ');
+
+      caption.textContent = 'Залишилось ' + pretty + ' до вильоту — і жодного більше.';
+    }
+
+    render();
+    setInterval(render, 1000);
+  })();
+</script>
